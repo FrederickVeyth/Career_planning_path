@@ -6351,3 +6351,28 @@
 
 
 #### 260. [音视频岗位和 AI 应用岗位哪个更好？技术栈其实没那么重要？](https://www.bilibili.com/video/BV1sitzzuE3G)
+
+
+## Multi-Tenant
+
+Career_planning_path supports true multi-tenancy — three isolation modes:
+
+| Mode | Data Isolation | Cost | Use Case |
+|------|---------------|------|----------|
+| **Shared DB** | Row-level (`tenant_id`) | Lowest | SaaS MVP |
+| Schema-per-tenant | Separate Postgres schema | Medium | Most SaaS |
+| DB-per-tenant | Separate database | Highest | Enterprise onboarding |
+
+### Configure
+```yaml
+repo:
+  multi-tenant:
+    enabled: true
+    mode: schema  # shared | schema | database
+```
+
+### Automatic Tenant Resolution
+1. `X-Tenant-Id` HTTP header
+2. JWT `tenant` claim (if authenticated)
+3. Subdomain (`acme.Career_planning_path.example.com` → tenant `acme`)
+4. Default tenant (if no resolution)
