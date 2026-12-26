@@ -6376,3 +6376,11 @@ repo:
 2. JWT `tenant` claim (if authenticated)
 3. Subdomain (`acme.Career_planning_path.example.com` → tenant `acme`)
 4. Default tenant (if no resolution)
+
+
+## 🤝 Contributing
+Issues and PRs are welcome. Search existing issues before opening a new one.
+## 📄 License
+![License-MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
+[MIT](https://opensource.org/licenses/MIT)
+See [LICENSE](LICENSE) for details.
